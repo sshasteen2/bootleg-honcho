@@ -1,6 +1,6 @@
 # Contributing
 
-`bootleg-honcho` follows a spec-first, small-PR workflow modeled on how senior engineering teams ship reliable backend services.
+`bootleg-honcho` follows a spec-first, small-PR workflow for reliable backend services.
 
 ## Workflow
 
