@@ -1,29 +1,15 @@
 name: ci
 
-# Runs the exact same lint and unit test commands as local development
-# (`make lint` and `make test`), plus an Alembic migration round-trip against
-# a real Postgres 18 + pgvector container.
+# Runs on every PR and push to main (no path filter), because branch protection
+# requires these checks to report on every PR, including docs-only ones, or
+# merges are blocked. Runs the exact same lint and unit test commands as local
+# development (`make lint` and `make test`), plus an Alembic migration
+# round-trip against a real Postgres 18 + pgvector container.
 
 on:
   push:
     branches: [main]
-    paths:
-      - "src/**"
-      - "tests/**"
-      - "alembic/**"
-      - "alembic.ini"
-      - "pyproject.toml"
-      - "uv.lock"
-      - ".github/workflows/ci.yml"
   pull_request:
-    paths:
-      - "src/**"
-      - "tests/**"
-      - "alembic/**"
-      - "alembic.ini"
-      - "pyproject.toml"
-      - "uv.lock"
-      - ".github/workflows/ci.yml"
 
 permissions:
   contents: read
@@ -37,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ matrix.python }}
@@ -66,7 +52,7 @@ jobs:
     env:
       DATABASE_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bootleg_honcho_test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
