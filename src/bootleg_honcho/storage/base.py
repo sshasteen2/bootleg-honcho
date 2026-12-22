@@ -102,6 +102,24 @@ class StorageBackend(ABC):
     ) -> list[Message]: ...
 
     @abstractmethod
+    async def list_preceding_messages(
+        self,
+        workspace_id: UUID,
+        session_id: UUID,
+        message_id: UUID,
+        limit: int = 10,
+    ) -> list[Message]:
+        """Return up to ``limit`` messages immediately before ``message_id``.
+
+        A message is earlier only when its ``created_at`` is strictly before the
+        anchor's, so the anchor and anything posted at the same time or later are
+        left out. Results are chronological (oldest of that window first).
+        Returns an empty list when ``limit`` is not positive or the anchor is
+        missing from this session.
+        """
+        ...
+
+    @abstractmethod
     async def get_message(self, message_id: UUID) -> Message | None: ...
 
     @abstractmethod

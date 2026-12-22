@@ -227,15 +227,40 @@ class InMemoryStorageBackend(StorageBackend):
             self.message_embeddings[msg.id] = list(embedding)
         return msg
 
-    async def list_messages(
-        self, workspace_id: UUID, session_id: UUID, limit: int = 100
-    ) -> list[Message]:
-        msgs = [
+    def _session_messages(self, workspace_id: UUID, session_id: UUID) -> list[Message]:
+        return [
             m
             for m in self.messages.values()
             if m.workspace_id == workspace_id and m.session_id == session_id
         ]
+
+    async def list_messages(
+        self, workspace_id: UUID, session_id: UUID, limit: int = 100
+    ) -> list[Message]:
+        msgs = self._session_messages(workspace_id, session_id)
         return sorted(msgs, key=lambda m: m.created_at)[:limit]
+
+    async def list_preceding_messages(
+        self,
+        workspace_id: UUID,
+        session_id: UUID,
+        message_id: UUID,
+        limit: int = 10,
+    ) -> list[Message]:
+        if limit <= 0:
+            return []
+        anchor = self.messages.get(message_id)
+        if anchor is None or anchor.workspace_id != workspace_id or anchor.session_id != session_id:
+            return []
+        earlier = [
+            m
+            for m in self._session_messages(workspace_id, session_id)
+            if m.created_at < anchor.created_at
+        ]
+        # id is only a tie-break among messages already strictly earlier than the
+        # anchor, matching the Postgres ORDER BY created_at, id.
+        earlier.sort(key=lambda m: (m.created_at, m.id))
+        return earlier[-limit:]
 
     async def get_message(self, message_id: UUID) -> Message | None:
         return self.messages.get(message_id)

@@ -352,6 +352,40 @@ class PostgresStorageBackend(StorageBackend):
             )
             return [_to_message(r) for r in result.scalars().all()]
 
+    async def list_preceding_messages(
+        self,
+        workspace_id: UUID,
+        session_id: UUID,
+        message_id: UUID,
+        limit: int = 10,
+    ) -> list[Message]:
+        if limit <= 0:
+            return []
+        async with self._session_factory() as db:
+            anchor = await db.get(MessageORM, message_id)
+            if (
+                anchor is None
+                or anchor.workspace_id != workspace_id
+                or anchor.session_id != session_id
+            ):
+                return []
+            # Bind the cutoff as a value. Same-timestamp rows are excluded so a
+            # message posted later in the same instant cannot enter the context.
+            cutoff = anchor.created_at
+            result = await db.execute(
+                select(MessageORM)
+                .where(
+                    MessageORM.workspace_id == workspace_id,
+                    MessageORM.session_id == session_id,
+                    MessageORM.created_at < cutoff,
+                )
+                .order_by(MessageORM.created_at.desc(), MessageORM.id.desc())
+                .limit(limit)
+            )
+            rows = [_to_message(row) for row in result.scalars().all()]
+        rows.reverse()
+        return rows
+
     async def get_message(self, message_id: UUID) -> Message | None:
         async with self._session_factory() as db:
             row = await db.get(MessageORM, message_id)

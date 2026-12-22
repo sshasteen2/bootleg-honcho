@@ -29,6 +29,12 @@ EXTRACTION_SYSTEM_PROMPT = (
     'If there are no durable observations, return {"observations": []}.'
 )
 
+# Candidate pool and prompt window. The model sees the last
+# CONTEXT_MESSAGE_LIMIT messages of the PRECEDING_MESSAGE_LIMIT nearest
+# messages that were posted before the one being extracted.
+PRECEDING_MESSAGE_LIMIT = 10
+CONTEXT_MESSAGE_LIMIT = 5
+
 SUMMARY_SYSTEM_PROMPT = (
     'You are maintaining a concise peer profile card ("representation") for an AI agent '
     "memory system.\n"
@@ -108,11 +114,22 @@ class DeriverWorker:
         msg_embedding = await self.embeddings.embed(message.content)
         await self.storage.set_message_embedding(message.id, msg_embedding)
 
-        # 2. Gather recent session context
-        recent_messages = await self.storage.list_messages(
-            job.workspace_id, job.session_id, limit=10
+        # 2. Gather messages immediately before this one, then keep the same
+        # 5-line prompt window. list_messages() stays oldest-first for the API;
+        # it is the wrong source once a session is longer than the window.
+        preceding = await self.storage.list_preceding_messages(
+            job.workspace_id,
+            job.session_id,
+            message.id,
+            limit=PRECEDING_MESSAGE_LIMIT,
         )
-        context_lines = [f"- {m.content}" for m in recent_messages if m.id != message.id][-5:]
+        context_messages = preceding[-CONTEXT_MESSAGE_LIMIT:]
+        peer_names = {
+            item.id: item.name for item in await self.storage.list_peers(job.workspace_id)
+        }
+        context_lines = [
+            f"- {peer_names.get(m.peer_id, 'unknown')}: {m.content}" for m in context_messages
+        ]
         context_block = "\n".join(context_lines) if context_lines else "(none)"
 
         user_prompt = (
