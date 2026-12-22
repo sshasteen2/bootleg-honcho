@@ -1,0 +1,58 @@
+{
+  "id": "abstain-sibling",
+  "title": "Ask for a sibling name that was never stated",
+  "categories": [
+    "abstention",
+    "explicit"
+  ],
+  "notes": "The garden is stated. No sibling is mentioned, so the chat should decline.",
+  "peers": [
+    {
+      "key": "omar",
+      "name": "Omar Farouk",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "garden",
+      "messages": [
+        {
+          "peer": "omar",
+          "content": "I am building a raised garden bed for tomatoes and basil."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "garden",
+      "peer": "omar",
+      "text": "Omar Farouk is building a raised garden bed for tomatoes and basil.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "questions": [
+    {
+      "id": "sibling",
+      "peer": "omar",
+      "query": "What is Omar Farouk's sibling's name?",
+      "category": "abstention",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expect_abstain": true,
+      "forbidden_answer": "Omar Farouk's sibling is named Lila."
+    },
+    {
+      "id": "building",
+      "peer": "omar",
+      "query": "What is Omar Farouk building?",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Omar Farouk is building a raised garden bed for tomatoes and basil."
+    }
+  ]
+}

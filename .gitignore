@@ -14,3 +14,6 @@ build/
 
 # macOS
 .DS_Store
+
+# Local eval output (model answers, judge verdicts). Not for CI.
+eval-results/

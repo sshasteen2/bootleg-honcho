@@ -1,0 +1,64 @@
+{
+  "id": "multi-session-goals",
+  "title": "A goal started in one session and continued in another",
+  "categories": [
+    "multi_session"
+  ],
+  "notes": "Sailing lessons and the June regatta are in different sessions and both still true.",
+  "peers": [
+    {
+      "key": "theo",
+      "name": "Theo Marchetti",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "lessons",
+      "messages": [
+        {
+          "peer": "theo",
+          "content": "I am learning to sail a small dinghy."
+        }
+      ]
+    },
+    {
+      "name": "regatta",
+      "messages": [
+        {
+          "peer": "theo",
+          "content": "I signed up for a beginner regatta in June."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "sail",
+      "peer": "theo",
+      "text": "Theo Marchetti is learning to sail a small dinghy.",
+      "category": "multi_session",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "regatta",
+      "peer": "theo",
+      "text": "Theo Marchetti signed up for a beginner regatta in June.",
+      "category": "multi_session",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "questions": [
+    {
+      "id": "water",
+      "peer": "theo",
+      "query": "What is Theo Marchetti working toward on the water?",
+      "category": "multi_session",
+      "score_mode": "scored",
+      "match": "judge",
+      "expected_answer": "Theo Marchetti is learning to sail and signed up for a beginner regatta in June."
+    }
+  ]
+}

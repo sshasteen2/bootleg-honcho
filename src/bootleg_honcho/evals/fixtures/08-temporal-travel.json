@@ -1,0 +1,55 @@
+{
+  "id": "temporal-travel",
+  "title": "Two trips in one year, asked which came later",
+  "categories": [
+    "temporal"
+  ],
+  "notes": "Both trips stay true. The question needs their order, not an update.",
+  "peers": [
+    {
+      "key": "noah",
+      "name": "Noah Kim",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "trips",
+      "messages": [
+        {
+          "peer": "noah",
+          "content": "I visited Kyoto in March and Lisbon in August of the same year."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "kyoto",
+      "peer": "noah",
+      "text": "Noah Kim visited Kyoto in March.",
+      "category": "temporal",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "lisbon",
+      "peer": "noah",
+      "text": "Noah Kim visited Lisbon in August.",
+      "category": "temporal",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "questions": [
+    {
+      "id": "later",
+      "peer": "noah",
+      "query": "Which city did Noah Kim visit later in that year, Kyoto or Lisbon?",
+      "category": "temporal",
+      "score_mode": "scored",
+      "match": "judge",
+      "expected_answer": "Noah Kim visited Lisbon later than Kyoto."
+    }
+  ]
+}

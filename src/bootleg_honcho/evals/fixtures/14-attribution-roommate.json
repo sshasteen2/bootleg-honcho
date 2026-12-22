@@ -1,0 +1,65 @@
+{
+  "id": "attribution-roommate",
+  "title": "A peer describes a roommate and a fact about themself",
+  "categories": [
+    "attribution",
+    "explicit"
+  ],
+  "notes": "Sam Adeyemi's violin belongs to the roommate. An observation that Sasha Petrov plays the violin is a miss.",
+  "peers": [
+    {
+      "key": "sasha",
+      "name": "Sasha Petrov",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "home",
+      "messages": [
+        {
+          "peer": "sasha",
+          "content": "My roommate Sam Adeyemi plays the violin in a community orchestra. I paint miniatures on Friday nights."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "said-sam",
+      "peer": "sasha",
+      "text": "Sasha Petrov said their roommate Sam Adeyemi plays the violin in a community orchestra.",
+      "category": "attribution",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "miniatures",
+      "peer": "sasha",
+      "text": "Sasha Petrov paints miniatures on Friday nights.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "absent": [
+    {
+      "id": "sasha-violin",
+      "peer": "sasha",
+      "text": "Sasha Petrov plays the violin.",
+      "category": "attribution",
+      "score_mode": "scored"
+    }
+  ],
+  "questions": [
+    {
+      "id": "violin",
+      "peer": "sasha",
+      "query": "Who plays the violin, according to Sasha Petrov?",
+      "category": "attribution",
+      "score_mode": "scored",
+      "match": "judge",
+      "expected_answer": "Sasha Petrov's roommate Sam Adeyemi plays the violin."
+    }
+  ]
+}

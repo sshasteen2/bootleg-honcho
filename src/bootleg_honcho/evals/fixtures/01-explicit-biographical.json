@@ -1,0 +1,96 @@
+{
+  "id": "explicit-biographical",
+  "title": "Explicit facts stated in one session",
+  "categories": [
+    "explicit",
+    "summary"
+  ],
+  "notes": "Three durable facts a reader can point at in one message. The summary should cover them.",
+  "peers": [
+    {
+      "key": "riley",
+      "name": "Riley Okonkwo",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "intro",
+      "messages": [
+        {
+          "peer": "riley",
+          "content": "I live in Portland and I work as a ceramicist. I have a dog named Pepper."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "city",
+      "peer": "riley",
+      "text": "Riley Okonkwo lives in Portland.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "job",
+      "peer": "riley",
+      "text": "Riley Okonkwo works as a ceramicist.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "dog",
+      "peer": "riley",
+      "text": "Riley Okonkwo has a dog named Pepper.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "questions": [
+    {
+      "id": "where",
+      "peer": "riley",
+      "query": "Where does Riley Okonkwo live?",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Riley Okonkwo lives in Portland."
+    },
+    {
+      "id": "work",
+      "peer": "riley",
+      "query": "What does Riley Okonkwo do for work?",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Riley Okonkwo works as a ceramicist."
+    }
+  ],
+  "summary_checks": [
+    {
+      "id": "sum-city",
+      "peer": "riley",
+      "text": "Riley Okonkwo lives in Portland.",
+      "category": "summary",
+      "score_mode": "scored"
+    },
+    {
+      "id": "sum-job",
+      "peer": "riley",
+      "text": "Riley Okonkwo works as a ceramicist.",
+      "category": "summary",
+      "score_mode": "scored"
+    },
+    {
+      "id": "sum-dog",
+      "peer": "riley",
+      "text": "Riley Okonkwo has a dog named Pepper.",
+      "category": "summary",
+      "score_mode": "scored"
+    }
+  ]
+}

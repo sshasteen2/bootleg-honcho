@@ -1,0 +1,68 @@
+{
+  "id": "dedup-across-sessions",
+  "title": "The same drink fact is stated in two sessions",
+  "categories": [
+    "dedup",
+    "multi_session"
+  ],
+  "notes": "The morning latte is one fact repeated across sessions.",
+  "peers": [
+    {
+      "key": "avery",
+      "name": "Avery Cole",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "morning-one",
+      "messages": [
+        {
+          "peer": "avery",
+          "content": "I drink an oat milk latte every morning."
+        }
+      ]
+    },
+    {
+      "name": "morning-two",
+      "messages": [
+        {
+          "peer": "avery",
+          "content": "Every morning I get an oat milk latte."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "latte",
+      "peer": "avery",
+      "text": "Avery Cole drinks an oat milk latte every morning.",
+      "category": "dedup",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "dedup": [
+    {
+      "id": "latte-copies",
+      "peer": "avery",
+      "text": "Avery Cole drinks an oat milk latte every morning.",
+      "category": "dedup",
+      "stated_times": 2,
+      "max_copies": 1,
+      "score_mode": "scored"
+    }
+  ],
+  "questions": [
+    {
+      "id": "drink",
+      "peer": "avery",
+      "query": "What does Avery Cole drink every morning?",
+      "category": "dedup",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Avery Cole drinks an oat milk latte every morning."
+    }
+  ]
+}

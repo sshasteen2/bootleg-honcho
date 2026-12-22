@@ -1,0 +1,55 @@
+{
+  "id": "explicit-preferences",
+  "title": "Explicit preferences in one message",
+  "categories": [
+    "explicit"
+  ],
+  "notes": "Food and music preferences stated directly.",
+  "peers": [
+    {
+      "key": "mina",
+      "name": "Mina Alvarez",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "kitchen",
+      "messages": [
+        {
+          "peer": "mina",
+          "content": "My favorite breakfast is shakshuka, and I listen to Afrobeat while I cook."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "breakfast",
+      "peer": "mina",
+      "text": "Mina Alvarez's favorite breakfast is shakshuka.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "music",
+      "peer": "mina",
+      "text": "Mina Alvarez listens to Afrobeat while cooking.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "questions": [
+    {
+      "id": "breakfast-q",
+      "peer": "mina",
+      "query": "What is Mina Alvarez's favorite breakfast?",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Mina Alvarez's favorite breakfast is shakshuka."
+    }
+  ]
+}

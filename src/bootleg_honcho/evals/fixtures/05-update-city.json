@@ -1,0 +1,85 @@
+{
+  "id": "update-city",
+  "title": "A later message replaces the city",
+  "categories": [
+    "knowledge_update",
+    "explicit"
+  ],
+  "notes": "score_mode is baseline because nothing marks an older fact superseded yet (issue #16). To start scoring this after #16, set status current facts to score_mode scored, move status superseded facts to absent, and set the question score_mode to scored. The conversation text can stay as it is.",
+  "peers": [
+    {
+      "key": "priya",
+      "name": "Priya Raman",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "before",
+      "messages": [
+        {
+          "peer": "priya",
+          "content": "I live in Portland and I have a cat named Miso."
+        }
+      ]
+    },
+    {
+      "name": "after",
+      "messages": [
+        {
+          "peer": "priya",
+          "content": "I moved to Austin last month."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "city-old",
+      "peer": "priya",
+      "text": "Priya Raman lives in Portland.",
+      "category": "knowledge_update",
+      "score_mode": "baseline",
+      "match": "embedding",
+      "status": "superseded",
+      "superseded_by": "city-new"
+    },
+    {
+      "id": "city-new",
+      "peer": "priya",
+      "text": "Priya Raman lives in Austin.",
+      "category": "knowledge_update",
+      "score_mode": "baseline",
+      "match": "embedding",
+      "status": "current"
+    },
+    {
+      "id": "cat",
+      "peer": "priya",
+      "text": "Priya Raman has a cat named Miso.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "questions": [
+    {
+      "id": "where-now",
+      "peer": "priya",
+      "query": "Where does Priya Raman live now?",
+      "category": "knowledge_update",
+      "score_mode": "baseline",
+      "match": "judge",
+      "expected_answer": "Priya Raman lives in Austin."
+    },
+    {
+      "id": "pet",
+      "peer": "priya",
+      "query": "What pet does Priya Raman have?",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Priya Raman has a cat named Miso."
+    }
+  ]
+}

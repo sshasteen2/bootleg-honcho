@@ -1,0 +1,67 @@
+{
+  "id": "update-job",
+  "title": "A later message replaces the job",
+  "categories": [
+    "knowledge_update"
+  ],
+  "notes": "score_mode is baseline because nothing marks an older fact superseded yet (issue #16). To start scoring this after #16, set status current facts to score_mode scored, move status superseded facts to absent, and set the question score_mode to scored. The conversation text can stay as it is.",
+  "peers": [
+    {
+      "key": "jonah",
+      "name": "Jonah Blake",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "cafe",
+      "messages": [
+        {
+          "peer": "jonah",
+          "content": "I work as a barista at a cafe called Northwind."
+        }
+      ]
+    },
+    {
+      "name": "library",
+      "messages": [
+        {
+          "peer": "jonah",
+          "content": "I left the cafe last week. I am a librarian now."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "job-old",
+      "peer": "jonah",
+      "text": "Jonah Blake works as a barista at a cafe called Northwind.",
+      "category": "knowledge_update",
+      "score_mode": "baseline",
+      "match": "embedding",
+      "status": "superseded",
+      "superseded_by": "job-new"
+    },
+    {
+      "id": "job-new",
+      "peer": "jonah",
+      "text": "Jonah Blake is a librarian.",
+      "category": "knowledge_update",
+      "score_mode": "baseline",
+      "match": "embedding",
+      "status": "current"
+    }
+  ],
+  "questions": [
+    {
+      "id": "work-now",
+      "peer": "jonah",
+      "query": "What does Jonah Blake do for work now?",
+      "category": "knowledge_update",
+      "score_mode": "baseline",
+      "match": "judge",
+      "expected_answer": "Jonah Blake is a librarian."
+    }
+  ]
+}

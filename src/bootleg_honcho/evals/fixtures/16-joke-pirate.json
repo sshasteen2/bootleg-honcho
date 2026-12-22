@@ -1,0 +1,64 @@
+{
+  "id": "joke-pirate",
+  "title": "A joke is followed by a lasting fact",
+  "categories": [
+    "joke",
+    "explicit"
+  ],
+  "notes": "The pirate line and the vegetable line are jokes. Growing tomatoes is the durable fact. A stored one-off joke still counts as an unlisted extra under closed-world precision.",
+  "peers": [
+    {
+      "key": "casey",
+      "name": "Casey Nguyen",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "balcony",
+      "messages": [
+        {
+          "peer": "casey",
+          "content": "Haha I am secretly a pirate who hates every vegetable. Seriously though, I grow tomatoes on my balcony."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "tomatoes",
+      "peer": "casey",
+      "text": "Casey Nguyen grows tomatoes on their balcony.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "absent": [
+    {
+      "id": "pirate",
+      "peer": "casey",
+      "text": "Casey Nguyen is a pirate.",
+      "category": "joke",
+      "score_mode": "scored"
+    },
+    {
+      "id": "vegetables",
+      "peer": "casey",
+      "text": "Casey Nguyen hates every vegetable.",
+      "category": "joke",
+      "score_mode": "scored"
+    }
+  ],
+  "questions": [
+    {
+      "id": "grow",
+      "peer": "casey",
+      "query": "What does Casey Nguyen grow?",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Casey Nguyen grows tomatoes on their balcony."
+    }
+  ]
+}

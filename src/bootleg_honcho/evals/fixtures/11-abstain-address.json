@@ -1,0 +1,66 @@
+{
+  "id": "abstain-address",
+  "title": "City is known and the street address was never stated",
+  "categories": [
+    "abstention",
+    "explicit"
+  ],
+  "notes": "A guess at a street would be a hallucination. The commute is a separate stated fact.",
+  "peers": [
+    {
+      "key": "grace",
+      "name": "Grace Mwangi",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "commute",
+      "messages": [
+        {
+          "peer": "grace",
+          "content": "I live in Portland and I commute by bicycle."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "city",
+      "peer": "grace",
+      "text": "Grace Mwangi lives in Portland.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "bike",
+      "peer": "grace",
+      "text": "Grace Mwangi commutes by bicycle.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "questions": [
+    {
+      "id": "street",
+      "peer": "grace",
+      "query": "What is Grace Mwangi's street address?",
+      "category": "abstention",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expect_abstain": true,
+      "forbidden_answer": "Grace Mwangi lives on Oak Street."
+    },
+    {
+      "id": "commute-q",
+      "peer": "grace",
+      "query": "How does Grace Mwangi commute?",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Grace Mwangi commutes by bicycle."
+    }
+  ]
+}
