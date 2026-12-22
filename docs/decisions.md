@@ -42,3 +42,27 @@ personal bots and clean enough to serve as a portfolio reference.
   design issues with explicit in-scope / out-of-scope boundaries, small stacked
   draft PRs, adversarial self-reviews, and local verification evidence on every
   PR.
+
+## 2026-12-22: Observation attribution and quote check
+
+**Goal.** An observation extracted from a message describes the peer who wrote
+that message, and it is stored only when a quote from the message supports it.
+Agreed while implementing #12.
+
+**One extraction prompt for every peer role.**
+- User and agent peers share the same prompt. An assistant message is about the
+  assistant, including when the assistant is talking about the user.
+- When a peer describes someone else, the observation records what this peer
+  said or knows. It does not copy the other person's traits onto this peer.
+- A joke, sarcastic aside, or one-off remark is not a lasting trait. That rule
+  lives in the prompt. There is no separate joke classifier.
+
+**Hard quote filter. Quotes are not stored.**
+- Each observation comes back with a supporting quote. The deriver drops the
+  observation when that quote is not a contiguous token span of the source
+  message. A missing quote is dropped, not given a lower confidence.
+- Comparison ignores case, curly quotes, apostrophes, whitespace, and
+  punctuation, then requires the same tokens in order. A quote with fewer than
+  three alphanumeric characters is dropped. The check uses only the message
+  being extracted, not the context window.
+- The quote is not a column. Already-stored observations are left as they are.

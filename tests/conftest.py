@@ -36,6 +36,20 @@ class FakeEmbeddingProvider(EmbeddingProvider):
         return [v / norm for v in vec]
 
 
+def _quote_span(message: str, needle: str) -> str:
+    """Return the word span in ``message`` that contains ``needle``."""
+    index = message.lower().find(needle.lower())
+    if index < 0:
+        return ""
+    start = index
+    end = index + len(needle)
+    while start > 0 and message[start - 1].isalnum():
+        start -= 1
+    while end < len(message) and message[end].isalnum():
+        end += 1
+    return message[start:end]
+
+
 class FakeLLMProvider(LLMProvider):
     """Deterministic fake LLM that extracts facts from keywords and answers dialectically."""
 
@@ -53,6 +67,7 @@ class FakeLLMProvider(LLMProvider):
             observations.append(
                 {
                     "content": "Stephanie loves hiking outdoors.",
+                    "quote": _quote_span(msg, "hik"),
                     "kind": "explicit",
                     "confidence": 0.95,
                 }
@@ -61,6 +76,7 @@ class FakeLLMProvider(LLMProvider):
             observations.append(
                 {
                     "content": "Stephanie lives in Texas.",
+                    "quote": _quote_span(msg, "texas"),
                     "kind": "explicit",
                     "confidence": 0.95,
                 }
@@ -69,6 +85,7 @@ class FakeLLMProvider(LLMProvider):
             observations.append(
                 {
                     "content": "Stephanie is studying data science.",
+                    "quote": _quote_span(msg, "data science"),
                     "kind": "explicit",
                     "confidence": 0.92,
                 }

@@ -14,7 +14,7 @@ Built with **FastAPI**, **PostgreSQL + pgvector**, **SQLAlchemy 2 (async)**, **A
 | **Peer** | Any participant in a conversation — a `user`, `agent`, or `system`. |
 | **Session** | A conversation thread within a workspace. |
 | **Message** | An utterance sent by a peer inside a session. Ingesting a message enqueues a background deriver job. |
-| **Deriver** | Background async worker that embeds messages, asks the LLM to extract atomic **observations** (`explicit`, `deductive`, `inductive`), deduplicates near-duplicates by cosine similarity, and refreshes the peer's profile summary. |
+| **Deriver** | Background async worker that embeds messages, asks the LLM to extract atomic **observations** (`explicit`, `deductive`, `inductive`) about the peer who wrote the message, keeps one only when its supporting quote appears in that message, deduplicates near-duplicates by cosine similarity, and refreshes the peer's profile summary. |
 | **Representation** | A peer's evolving profile card: synthesized summary + derived observations. |
 | **Dialectic Chat** | Natural-language Q&A endpoint (`/peers/{id}/chat`) where an agent asks questions about a peer and gets an answer grounded in retrieved observations and messages. |
 
