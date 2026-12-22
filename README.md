@@ -80,6 +80,7 @@ make migrate
 make run
 make test
 make lint
+make eval
 ```
 
 ---
@@ -180,3 +181,19 @@ uv run pytest -v
 # Lint with Ruff
 uv run ruff check src tests
 ```
+
+## Evals
+
+`make eval` scores fact extraction, dedup, dialectic chat, and peer summaries
+on 19 synthetic conversations. It uses a throwaway in-memory store (Postgres is
+not opened) and does not run in CI. Ollama has to be running locally.
+Embeddings stay on `nomic-embed-text`. Set the chat models and a separate
+judge, then read `eval-results/eval-<timestamp>.json` for every judge verdict.
+
+```bash
+uv run python -m bootleg_honcho.evals --list
+make eval ARGS="--models qwen3:8b,qwen3.8:27b-q4_K_M --judge-model qwen3:8b"
+```
+
+How to read the table, the thresholds, and the update/contradiction baseline
+are in [docs/evals.md](docs/evals.md).

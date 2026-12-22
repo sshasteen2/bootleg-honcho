@@ -66,3 +66,34 @@ Agreed while implementing #12.
   three alphanumeric characters is dropped. The check uses only the message
   being extracted, not the context window.
 - The quote is not a column. Already-stored observations are left as they are.
+
+## 2026-12-22: Local memory and chat evals
+
+**Goal.** Compare chat models on fact extraction, deduplication, dialectic
+answers, and peer summaries without putting model calls in CI. Agreed while
+implementing #6.
+
+**Score with embeddings and a separate judge.**
+- The embedding model (local `nomic-embed-text` by default) matches extracted
+  observations to short expected facts and scores short chat answers, including
+  "I don't know."
+- A local LLM judge scores inferences, reworded answers, and summary checks.
+  The judge model is configured separately from the model under test. Every
+  verdict is saved with the candidate and the reasoning.
+- Fact match cutoff defaults to 0.75, under the deriver's 0.88 dedup cutoff.
+  Answer match cutoff defaults to 0.70. Dedup copies use the deriver cutoff.
+
+**Throwaway in-memory store.**
+- Each model run builds a new `InMemoryStorageBackend` and drops it at the end.
+  The production deriver, dialectic service, and representation service run on
+  that store. Postgres is not opened, so evals cannot touch real memory.
+- `make eval` is local only. CI stays on `make lint` and `make test`.
+
+**Updates stay a baseline until #16.**
+- Knowledge updates and contradictions are reported, not failed, because
+  nothing marks an observation superseded yet.
+- Expected facts already carry `status` and `superseded_by`. Flipping
+  `score_mode` from `baseline` to `scored` is how #16 turns them into checks
+  without rewriting the conversations.
+
+Details and the command to run on a laptop are in [evals.md](evals.md).

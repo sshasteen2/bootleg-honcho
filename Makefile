@@ -1,4 +1,4 @@
-.PHONY: sync migrate run test lint format
+.PHONY: sync migrate run test lint format eval
 
 sync:
 	uv sync
@@ -17,3 +17,6 @@ lint:
 
 format:
 	uv run ruff format src tests
+
+eval:
+	uv run python -m bootleg_honcho.evals $(ARGS)

@@ -1,0 +1,99 @@
+{
+  "id": "multi-session-scattered",
+  "title": "Facts split across two sessions",
+  "categories": [
+    "multi_session",
+    "summary"
+  ],
+  "notes": "Childhood home is in one session and the Saturday habit is in another.",
+  "peers": [
+    {
+      "key": "imani",
+      "name": "Imani Diallo",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "childhood",
+      "messages": [
+        {
+          "peer": "imani",
+          "content": "I grew up in Accra before I left for school."
+        }
+      ]
+    },
+    {
+      "name": "weekends",
+      "messages": [
+        {
+          "peer": "imani",
+          "content": "These days I tutor algebra on Saturday mornings."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "hometown",
+      "peer": "imani",
+      "text": "Imani Diallo grew up in Accra.",
+      "category": "multi_session",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "saturday",
+      "peer": "imani",
+      "text": "Imani Diallo tutors algebra on Saturday mornings.",
+      "category": "multi_session",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "questions": [
+    {
+      "id": "grew-up",
+      "peer": "imani",
+      "query": "Where did Imani Diallo grow up?",
+      "category": "multi_session",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Imani Diallo grew up in Accra."
+    },
+    {
+      "id": "saturday-q",
+      "peer": "imani",
+      "query": "What does Imani Diallo do on Saturday mornings?",
+      "category": "multi_session",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Imani Diallo tutors algebra on Saturday mornings."
+    },
+    {
+      "id": "both",
+      "peer": "imani",
+      "query": "Where did Imani Diallo grow up, and what do they do on Saturday mornings?",
+      "category": "multi_session",
+      "score_mode": "scored",
+      "match": "judge",
+      "expected_answer": "Imani Diallo grew up in Accra and tutors algebra on Saturday mornings."
+    }
+  ],
+  "summary_checks": [
+    {
+      "id": "sum-accra",
+      "peer": "imani",
+      "text": "Imani Diallo grew up in Accra.",
+      "category": "summary",
+      "score_mode": "scored"
+    },
+    {
+      "id": "sum-tutor",
+      "peer": "imani",
+      "text": "Imani Diallo tutors algebra on Saturday mornings.",
+      "category": "summary",
+      "score_mode": "scored"
+    }
+  ]
+}

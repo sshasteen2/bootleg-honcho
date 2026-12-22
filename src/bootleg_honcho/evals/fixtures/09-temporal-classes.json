@@ -1,0 +1,55 @@
+{
+  "id": "temporal-classes",
+  "title": "Two classes with start months, asked which started first",
+  "categories": [
+    "temporal"
+  ],
+  "notes": "Both classes stay true. The question is about order.",
+  "peers": [
+    {
+      "key": "lila",
+      "name": "Lila Okada",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "classes",
+      "messages": [
+        {
+          "peer": "lila",
+          "content": "I started a pottery class in January and a Spanish class in April."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "pottery",
+      "peer": "lila",
+      "text": "Lila Okada started a pottery class in January.",
+      "category": "temporal",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "spanish",
+      "peer": "lila",
+      "text": "Lila Okada started a Spanish class in April.",
+      "category": "temporal",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "questions": [
+    {
+      "id": "first",
+      "peer": "lila",
+      "query": "Which class did Lila Okada start first?",
+      "category": "temporal",
+      "score_mode": "scored",
+      "match": "judge",
+      "expected_answer": "Lila Okada started the pottery class first."
+    }
+  ]
+}

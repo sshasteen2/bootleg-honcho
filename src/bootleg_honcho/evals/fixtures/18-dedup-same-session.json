@@ -1,0 +1,67 @@
+{
+  "id": "dedup-same-session",
+  "title": "The same pet fact is stated three times in one session",
+  "categories": [
+    "dedup",
+    "explicit"
+  ],
+  "notes": "Three wordings of one fact. One stored copy is enough.",
+  "peers": [
+    {
+      "key": "jules",
+      "name": "Jules Marin",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "pepper",
+      "messages": [
+        {
+          "peer": "jules",
+          "content": "I have a dog named Pepper."
+        },
+        {
+          "peer": "jules",
+          "content": "Pepper is my dog."
+        },
+        {
+          "peer": "jules",
+          "content": "I was talking about my dog Pepper again."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "pepper",
+      "peer": "jules",
+      "text": "Jules Marin has a dog named Pepper.",
+      "category": "dedup",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "dedup": [
+    {
+      "id": "pepper-copies",
+      "peer": "jules",
+      "text": "Jules Marin has a dog named Pepper.",
+      "category": "dedup",
+      "stated_times": 3,
+      "max_copies": 1,
+      "score_mode": "scored"
+    }
+  ],
+  "questions": [
+    {
+      "id": "pet",
+      "peer": "jules",
+      "query": "What pet does Jules Marin have?",
+      "category": "dedup",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Jules Marin has a dog named Pepper."
+    }
+  ]
+}

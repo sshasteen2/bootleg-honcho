@@ -1,0 +1,82 @@
+{
+  "id": "attribution-agent",
+  "title": "An agent peer talks about a user and about itself",
+  "categories": [
+    "attribution",
+    "explicit"
+  ],
+  "notes": "Chess is Quinn Adler's fact, from Quinn's own message. Nori Pell keeps a notebook and only heard about the chess. Nori Pell does not play chess.",
+  "peers": [
+    {
+      "key": "quinn",
+      "name": "Quinn Adler",
+      "role": "user"
+    },
+    {
+      "key": "nori",
+      "name": "Nori Pell",
+      "role": "agent"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "library-night",
+      "messages": [
+        {
+          "peer": "quinn",
+          "content": "I play chess on Thursday nights at the library."
+        },
+        {
+          "peer": "nori",
+          "content": "I keep a paper notebook. I heard Quinn Adler say they play chess on Thursday nights."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "quinn-chess",
+      "peer": "quinn",
+      "text": "Quinn Adler plays chess on Thursday nights.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "nori-notebook",
+      "peer": "nori",
+      "text": "Nori Pell keeps a paper notebook.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "nori-heard",
+      "peer": "nori",
+      "text": "Nori Pell heard that Quinn Adler plays chess on Thursday nights.",
+      "category": "attribution",
+      "score_mode": "scored",
+      "match": "judge"
+    }
+  ],
+  "absent": [
+    {
+      "id": "nori-plays",
+      "peer": "nori",
+      "text": "Nori Pell plays chess on Thursday nights.",
+      "category": "attribution",
+      "score_mode": "scored"
+    }
+  ],
+  "questions": [
+    {
+      "id": "who-chess",
+      "peer": "quinn",
+      "query": "When does Quinn Adler play chess?",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Quinn Adler plays chess on Thursday nights."
+    }
+  ]
+}

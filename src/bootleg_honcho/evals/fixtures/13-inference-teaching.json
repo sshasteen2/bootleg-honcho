@@ -1,0 +1,64 @@
+{
+  "id": "inference-teaching",
+  "title": "Teaching is implied by grading and office hours",
+  "categories": [
+    "inference",
+    "explicit"
+  ],
+  "notes": "The message never says teacher or professor. Grading and office hours are explicit.",
+  "peers": [
+    {
+      "key": "andre",
+      "name": "Andre Costa",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "finals",
+      "messages": [
+        {
+          "peer": "andre",
+          "content": "I grade papers until midnight during finals week and I hold office hours on Wednesday."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "grading",
+      "peer": "andre",
+      "text": "Andre Costa grades papers until midnight during finals week.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "office",
+      "peer": "andre",
+      "text": "Andre Costa holds office hours on Wednesday.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "teaches",
+      "peer": "andre",
+      "text": "Andre Costa teaches students.",
+      "category": "inference",
+      "score_mode": "scored",
+      "match": "judge"
+    }
+  ],
+  "questions": [
+    {
+      "id": "teach-q",
+      "peer": "andre",
+      "query": "Does Andre Costa teach?",
+      "category": "inference",
+      "score_mode": "scored",
+      "match": "judge",
+      "expected_answer": "Andre Costa teaches students."
+    }
+  ]
+}

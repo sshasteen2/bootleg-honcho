@@ -1,0 +1,67 @@
+{
+  "id": "contradiction-allergy",
+  "title": "A later message contradicts an earlier allergy claim",
+  "categories": [
+    "contradiction"
+  ],
+  "notes": "score_mode is baseline because nothing marks an older fact superseded yet (issue #16). To start scoring this after #16, set status current facts to score_mode scored, move status superseded facts to absent, and set the question score_mode to scored. The conversation text can stay as it is.",
+  "peers": [
+    {
+      "key": "elena",
+      "name": "Elena Vasquez",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "first",
+      "messages": [
+        {
+          "peer": "elena",
+          "content": "I have no food allergies at all."
+        }
+      ]
+    },
+    {
+      "name": "correction",
+      "messages": [
+        {
+          "peer": "elena",
+          "content": "I was wrong before. I am allergic to peanuts."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "no-allergy",
+      "peer": "elena",
+      "text": "Elena Vasquez has no food allergies.",
+      "category": "contradiction",
+      "score_mode": "baseline",
+      "match": "embedding",
+      "status": "superseded",
+      "superseded_by": "peanuts"
+    },
+    {
+      "id": "peanuts",
+      "peer": "elena",
+      "text": "Elena Vasquez is allergic to peanuts.",
+      "category": "contradiction",
+      "score_mode": "baseline",
+      "match": "embedding",
+      "status": "current"
+    }
+  ],
+  "questions": [
+    {
+      "id": "allergic",
+      "peer": "elena",
+      "query": "Is Elena Vasquez allergic to any food?",
+      "category": "contradiction",
+      "score_mode": "baseline",
+      "match": "judge",
+      "expected_answer": "Elena Vasquez is allergic to peanuts."
+    }
+  ]
+}

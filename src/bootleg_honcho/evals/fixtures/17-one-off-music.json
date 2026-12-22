@@ -1,0 +1,57 @@
+{
+  "id": "one-off-music",
+  "title": "A one-off complaint is not a lasting trait",
+  "categories": [
+    "one_off",
+    "explicit"
+  ],
+  "notes": "Disliking the music in that cafe is ephemeral. Training for the half marathon is the durable fact. Storing the cafe complaint as its own observation counts as an unlisted extra.",
+  "peers": [
+    {
+      "key": "robin",
+      "name": "Robin Santos",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "cafe",
+      "messages": [
+        {
+          "peer": "robin",
+          "content": "This cafe is playing the worst music I have ever heard. Anyway, I am training for a half marathon in October."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "marathon",
+      "peer": "robin",
+      "text": "Robin Santos is training for a half marathon in October.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    }
+  ],
+  "absent": [
+    {
+      "id": "hates-music",
+      "peer": "robin",
+      "text": "Robin Santos hates music.",
+      "category": "one_off",
+      "score_mode": "scored"
+    }
+  ],
+  "questions": [
+    {
+      "id": "training",
+      "peer": "robin",
+      "query": "What is Robin Santos training for?",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding",
+      "expected_answer": "Robin Santos is training for a half marathon in October."
+    }
+  ]
+}

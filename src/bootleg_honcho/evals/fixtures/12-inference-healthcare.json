@@ -1,0 +1,56 @@
+{
+  "id": "inference-healthcare",
+  "title": "Healthcare work is implied and never named",
+  "categories": [
+    "inference",
+    "explicit"
+  ],
+  "notes": "The message never says healthcare or a job title. The packed stethoscope and scrubs are explicit. The job is a judge-scored inference.",
+  "peers": [
+    {
+      "key": "harper",
+      "name": "Harper Singh",
+      "role": "user"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "sunday",
+      "messages": [
+        {
+          "peer": "harper",
+          "content": "I pack a stethoscope and three sets of scrubs every Sunday night."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "packs",
+      "peer": "harper",
+      "text": "Harper Singh packs a stethoscope and three sets of scrubs every Sunday night.",
+      "category": "explicit",
+      "score_mode": "scored",
+      "match": "embedding"
+    },
+    {
+      "id": "healthcare",
+      "peer": "harper",
+      "text": "Harper Singh works in healthcare.",
+      "category": "inference",
+      "score_mode": "scored",
+      "match": "judge"
+    }
+  ],
+  "questions": [
+    {
+      "id": "work",
+      "peer": "harper",
+      "query": "What kind of work does Harper Singh do?",
+      "category": "inference",
+      "score_mode": "scored",
+      "match": "judge",
+      "expected_answer": "Harper Singh works in healthcare."
+    }
+  ]
+}
